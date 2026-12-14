@@ -27,6 +27,18 @@ class FortifyServiceProvider extends ServiceProvider
             \Laravel\Fortify\Contracts\LoginResponse::class,
             \App\Http\Responses\LoginResponse::class
         );
+
+        // Anti-enumeration: identical password-reset-link response whether or not
+        // the account exists, so /forgot-password cannot be used to harvest valid
+        // employee email addresses.
+        $this->app->singleton(
+            \Laravel\Fortify\Contracts\FailedPasswordResetLinkRequestResponse::class,
+            \App\Http\Responses\GenericPasswordResetLinkResponse::class
+        );
+        $this->app->singleton(
+            \Laravel\Fortify\Contracts\SuccessfulPasswordResetLinkRequestResponse::class,
+            \App\Http\Responses\GenericPasswordResetLinkResponse::class
+        );
     }
 
     /**

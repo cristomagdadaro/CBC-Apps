@@ -41,5 +41,6 @@ return [
     'sproutai' => [
         'host' => env('SPROUTAI_HOST', 'https://onecbc.philrice.gov.ph/ai'),
         'internal_sync_token' => env('SPROUTAI_INTERNAL_SYNC_TOKEN'),
+        'llm_api_key' => env('LLM_API_KEY'),
     ],
 ];

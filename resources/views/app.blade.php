@@ -43,7 +43,7 @@
         window.__CBC_REALTIME__ = @json(config('realtime'));
     </script>
     <script src="{{ config('services.sproutai.host') }}/embed.js?v=3" data-site-id="onecbc"
-        data-token="{{ env('LLM_API_KEY') }}" data-position="bottom-right" defer></script>
+        data-token="{{ config('services.sproutai.llm_api_key') }}" data-position="bottom-right" defer></script>
     @routes
     @vite(['resources/js/app.js', "resources/js/Pages/{$page['component']}.vue"])
     @inertiaHead

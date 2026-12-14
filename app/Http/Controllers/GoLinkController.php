@@ -42,7 +42,14 @@ class GoLinkController extends BaseController
 
     public function redirect(string $slug)
     {
-        $goLink = $this->repository->findForRedirect($slug);
+        try {
+            $goLink = $this->repository->findForRedirect($slug);
+        } catch (\Throwable $e) {
+            // Fail closed: an unreachable/broken redirect store must not surface a
+            // stack trace to anonymous visitors.
+            report($e);
+            $goLink = null;
+        }
 
         if (! $goLink instanceof GoLinkRedirect || ! $goLink->status) {
             return redirect()->to((string) config('app.url'));

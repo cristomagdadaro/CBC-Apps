@@ -13,7 +13,8 @@ class SproutAiTokenMiddleware
         $expected = config('services.sproutai.internal_sync_token', env('SPROUTAI_INTERNAL_SYNC_TOKEN'));
 
         if (empty($expected)) {
-            return response()->json(['error' => 'Sync token not configured on this server.'], 503);
+            // Fail closed without disclosing that an internal endpoint exists.
+            return response()->json(['message' => 'Not found.'], 404);
         }
 
         $provided = $request->bearerToken();
